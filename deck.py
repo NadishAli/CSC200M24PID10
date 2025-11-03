@@ -14,8 +14,6 @@ class Deck:
             for r in ranks:
                 card = Card(s, r) 
                 self.cards.append(card)
-        for card in self.cards:
-            card.flip()
     def shuffle_Cards(self):
         random.shuffle(self.cards)
 

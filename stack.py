@@ -18,4 +18,4 @@ class Stack:
             return top_element
     def show(self):
         for i in range (len(self.item)-1,-1,-1):
-            print(self.item[i]+"  ")
+            print(self.item[i],"  ")

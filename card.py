@@ -9,6 +9,8 @@ class Card:
             return result
         else:
             return "XX"
+    def __repr__(self):
+        return self.__str__()
     def flip(self):
         if(self.face_Up == False):
             self.face_Up = True
