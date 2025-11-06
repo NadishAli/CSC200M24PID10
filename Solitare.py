@@ -43,3 +43,45 @@ class SloitareGame:
         self.stock.show()
         print("\n----- WASTE (Queue) -----")
         self.waste.showQueue()
+    def moveCard(self,source,destination):
+        if source.is_empty():
+            print("Source is Empty")
+        else:
+            card = source.pop()
+            destination.push(card)
+            print(f"Moved {card} to destination pile.")
+    def move_waste_to_tableau(self,tableau_index):
+        if(self.waste== None):
+            print("Waste Pile is empty.")
+        card = self.waste.removeToQueue()
+        targetPile = self.tabuleau[tableau_index]
+        if targetPile.head is None:
+            if card.rank == 'K':
+                targetPile.insert_at_end(card)
+                print(f"Placed {card} in empty tabluae pile {tableau_index+1}.")
+            else:
+                print("only a king Card can be placed on an empty tabluae pile")
+                self.waste.addToQueue(card)
+        else:
+            current = targetPile.head
+            while current.next:
+                current = current.next
+            top_card = current.data
+            if self.is_valid_tableau_move(card,top_card):
+                targetPile.insert_at_end(card)
+                print(f"Moved {card} onto {top_card}")
+            else:
+                print(f"Invalid Move: Cannot place {card} on {top_card}.")
+                self.waste.addToQueue(card)
+    def is_valid_tableau_move(self,card,top_card):
+        red_suit = ["Heart","Diamond"]
+        black_suit= ["Club","Spade"]
+        card_color = 'red' if card.suit in red_suit else 'black'
+        top_color = 'red' if top_card.suit in red_suit else 'black'
+        if card_color == top_color:
+            return False
+        else:
+            rank_order = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
+            if rank_order.index(card.rank) + 1 == rank_order.index(top_card.rank):
+                return True
+        return False
